@@ -8,11 +8,13 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.and
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
@@ -73,6 +75,17 @@ class TvFocusAvdTest {
         composeRule.waitForIdle()
     }
 
+    /**
+     * Foca o item clicável pelo texto (o nó do menu é o Box clicável com
+     * o texto mesclado) e espera o foco assentar antes de afirmar.
+     */
+    private fun focusOn(text: String) {
+        composeRule.onNode(hasText(text) and hasClickAction()).requestFocus()
+        composeRule.waitForIdle()
+        composeRule.onNode(hasText(text) and hasClickAction()).assertIsFocused()
+        composeRule.waitForIdle()
+    }
+
     /** Pixels brancos no perímetro (expandido pelo zoom) do item focado. */
     private fun whiteRingPixels(bitmap: Bitmap): Int {
         val bounds: Rect = composeRule.onNode(isFocused()).fetchSemanticsNode().boundsInRoot
@@ -121,7 +134,7 @@ class TvFocusAvdTest {
         composeRule.waitForIdle()
 
         // Começa no menu, como o controle ao abrir o app na TV.
-        composeRule.onNodeWithText("⊞ Início").requestFocus().assertIsFocused()
+        focusOn("⊞ Início")
         composeRule.waitForIdle()
         var bitmap = savePrint("inicio-focado")
         assertTrue("print não está deitado (TV): ${bitmap.width}x${bitmap.height}", bitmap.width > bitmap.height)
@@ -143,7 +156,7 @@ class TvFocusAvdTest {
 
         // Enter (OK do controle) no item focado abre a seção.
         // Garante o foco em Filmes antes do OK, ande o que andar o menu.
-        composeRule.onNodeWithText("🎬 Filmes").requestFocus().assertIsFocused()
+        focusOn("🎬 Filmes")
         composeRule.waitForIdle()
         savePrint("filmes-focado")
         press(Key.DirectionCenter)
@@ -156,7 +169,7 @@ class TvFocusAvdTest {
         composeRule.waitForIdle()
         harness.seedFlows()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("🎬 Filmes").requestFocus().assertIsFocused()
+        focusOn("🎬 Filmes")
         press(Key.DirectionDown)
         println("FOCO-TV foco em Filmes após ↓: '${focusedText()}'")
         bitmap = savePrint("filmes-abaixo")
