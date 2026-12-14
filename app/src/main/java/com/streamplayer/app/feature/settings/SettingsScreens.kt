@@ -1199,7 +1199,8 @@ private fun AreaListas(
                             Text("Desligar", color = Color.White)
                         }
                     } else {
-                        OutlinedButton(modifier = Modifier.tvFocusHighlight(shape = RoundedCornerShape(50)),
+                        OutlinedButton(
+                            modifier = Modifier.tvFocusHighlight(shape = RoundedCornerShape(50)),
                             onClick = {
                                 secondMessage = "Conectando a segunda lista…"
                                 scope.launch {

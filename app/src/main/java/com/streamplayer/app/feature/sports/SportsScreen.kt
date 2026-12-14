@@ -245,7 +245,8 @@ private fun MatchCard(
                     }
                     ConfidenceChip(pc.match.confidence)
                     Spacer(Modifier.width(8.dp))
-                    Button(modifier = Modifier.tvFocusHighlight(shape = RoundedCornerShape(50)),
+                    Button(
+                        modifier = Modifier.tvFocusHighlight(shape = RoundedCornerShape(50)),
                         onClick = { onWatch(pc) },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD5001C)),
                     ) {
@@ -328,7 +329,8 @@ private fun FeaturedPanel(
                 Text(score, color = Color(0xFFD7DAE0), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(12.dp))
                 if (bestChannel != null) {
-                    Button(modifier = Modifier.tvFocusHighlight(shape = RoundedCornerShape(50)),
+                    Button(
+                        modifier = Modifier.tvFocusHighlight(shape = RoundedCornerShape(50)),
                         onClick = { onWatch(bestChannel) },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD5001C)),
                     ) {
