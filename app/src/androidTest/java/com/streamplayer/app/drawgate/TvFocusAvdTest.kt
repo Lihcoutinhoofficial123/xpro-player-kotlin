@@ -84,7 +84,11 @@ class TvFocusAvdTest {
         val top = (bounds.top - growY).toInt().coerceIn(0, bitmap.height - 1)
         val bottom = (bounds.bottom + growY).toInt().coerceIn(0, bitmap.height - 1)
         var white = 0
-        fun isWhite(x: Int, y: Int): Boolean {
+
+        fun isWhite(
+            x: Int,
+            y: Int,
+        ): Boolean {
             val pixel = bitmap.getPixel(x, y)
             return android.graphics.Color.red(pixel) > WHITE_MIN &&
                 android.graphics.Color.green(pixel) > WHITE_MIN &&
