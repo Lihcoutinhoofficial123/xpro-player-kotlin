@@ -1,0 +1,33 @@
+# Baseline Profile (v2.9) — abertura + telas principais + player + grades.
+# Sem aparelho pra gerar o perfil medido (macrobenchmark), as regras são
+# manuais pelas classes dos caminhos quentes: compilar (AOT) o que a
+# abertura, as abas, as grades de capas e o player executam primeiro.
+# Regra que não casar com classe nenhuma é só ignorada pelo profgen.
+HSPLcom/streamplayer/app/MainActivity;->**(**)**
+HSPLcom/streamplayer/app/XProApp;->**(**)**
+HSPLcom/streamplayer/app/feature/player/PlayerActivity;->**(**)**
+HSPLcom/streamplayer/app/feature/player/PlayerController;->**(**)**
+HSPLcom/streamplayer/app/feature/player/PlayerHolder;->**(**)**
+HSPLcom/streamplayer/app/feature/player/PlayerSurfaceKt;->**(**)**
+HSPLcom/streamplayer/app/feature/home/HomeScreenKt;->**(**)**
+HSPLcom/streamplayer/app/feature/live/LiveScreenKt;->**(**)**
+HSPLcom/streamplayer/app/feature/movies/MovieScreensKt;->**(**)**
+HSPLcom/streamplayer/app/feature/series/SeriesScreensKt;->**(**)**
+HSPLcom/streamplayer/app/feature/library/LibraryScreensKt;->**(**)**
+HSPLcom/streamplayer/app/feature/guide/GuideRadioScreensKt;->**(**)**
+HSPLcom/streamplayer/app/feature/settings/SettingsScreensKt;->**(**)**
+HSPLcom/streamplayer/app/feature/profiles/LoginScreensKt;->**(**)**
+HSPLcom/streamplayer/app/feature/sports/SportsScreenKt;->**(**)**
+HSPLcom/streamplayer/app/feature/cast/CastUiKt;->**(**)**
+HSPLcom/streamplayer/app/designsystem/ComponentsKt;->**(**)**
+HSPLcom/streamplayer/app/designsystem/PosterGridKt;->**(**)**
+HSPLcom/streamplayer/app/designsystem/CoverPrefetch;->**(**)**
+Lcom/streamplayer/app/ui/AppViewModel;
+Lcom/streamplayer/app/ui/CatalogViewModel;
+Lcom/streamplayer/app/ui/PlayerViewModel;
+Lcom/streamplayer/core/CoverSizing;
+Lcom/streamplayer/core/NavigationPolicy;
+Lcom/streamplayer/core/PlaybackStallDetector;
+Lcom/streamplayer/core/Diagnostics;
+Lcom/streamplayer/core/CatalogFilter;
+Lcom/streamplayer/core/TitleCleaner;

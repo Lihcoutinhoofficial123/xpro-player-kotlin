@@ -1,0 +1,316 @@
+# X Pro Player (Kotlin) — build do APK no GitHub Actions.
+# Nesta VM o Gradle não compila (o sandbox interfere nos sockets TCP do Java
+# que o daemon do Gradle usa — provado localmente); no runner do GitHub
+# funciona normalmente, como no pipeline do X Pro Manager.
+# Portões ANTES do APK (Refino 2): ktlint + detekt + testes unitários do :core
+# e do :app. Se qualquer portão cair, não sai APK.
+# PORTÃO PERMANENTE DE DESENHO (ordem do Willian, 2026-12-10: "sempre
+# verifica isso aí"): os testes do :app DESENHAM todas as telas principais
+# (Robolectric GraphicsMode.NATIVE + captureToImage, dados fictícios) e
+# rodam um soak de uso prolongado na JVM — foi um crash de desenho na Home
+# da v2.3 que chegou ao aparelho. Tela que crasha ao desenhar = build
+# vermelha = nenhum APK. Java 21 porque o Robolectric com SDK 36 exige.
+# REGRA DA MELHOR FERRAMENTA (Willian, 2026-12-10: "se tem no jogo, é pra
+# usar"): o portão PRINCIPAL é o job portao-avd — AVD acelerado com o APK
+# instalado desenhando TODAS as telas + uso prolongado fiel
+# (processo+PSS+player). O Robolectric/JVM é a camada complementar rápida.
+# O job do APK DEPENDE do portao-avd: AVD vermelho = nenhum APK.
+# Custo estimado por execução (a confirmar na primeira rodada): portao-avd
+# ~15-25 min (boot do emulador + 23 telas + soak), build ~8-15 min.
+# Repo público no GitHub Actions = minutos ilimitados; se um dia virar
+# privado, a cota gratuita é 2.000 min/mês (Linux conta 1x) — a ~30 min
+# por push, ~66 pushes/mês dentro da cota.
+# Saída: app/build/outputs/apk/aparelho/app-aparelho.apk — build de TESTE
+# release-like (v2.9: minify+shrink, debuggable=false, profileable,
+# assinatura debug pra instalar por cima). Era o APK debug que ele
+# testava, com Compose/listas lentos. Os portões seguem no debug.
+# FLUXO DO WILLIAN: o APK vai pra ele testar PRIMEIRO; nada de Release
+# pública nem código do Downloader antes do OK dele.
+name: Build APK (Kotlin)
+
+env:
+  TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  # Portões RÁPIDOS primeiro: erro de estilo/análise reprova em minutos,
+  # sem gastar o ciclo do emulador (lição de 2026-12-10).
+  qualidade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Portão de qualidade — ktlint
+        run: ./gradlew :app:ktlintCheck --no-daemon
+
+      - name: Portão de qualidade — detekt
+        run: ./gradlew :app:detekt --no-daemon
+
+      - name: Testes unitários (core)
+        run: ./gradlew :core:test --no-daemon
+
+  build-android:
+    needs: [qualidade, portao-avd, foco-tv]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Cache do android-all do Robolectric (evita 429 do Maven Central)
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-android-all-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      - name: PORTÃO DE DESENHO — todas as telas desenhadas + soak JVM (app)
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
+
+      - name: Relatórios do portão (só em falha)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-portao-desenho
+          path: app/build/reports/tests/testDebugUnitTest
+
+      - name: Build APK de teste pro aparelho (release-like, assinatura debug)
+        run: ./gradlew :app:assembleAparelho --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: x-pro-player-kotlin-teste
+          path: app/build/outputs/apk/aparelho/app-aparelho.apk
+
+      # Mapping do R8: sem ele, stack trace do APK minificado é ilegível.
+      - name: Upload mapping do R8
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mapping-teste
+          path: app/build/outputs/mapping/aparelho/mapping.txt
+          if-no-files-found: ignore
+
+      # APK de testes instrumentados: é o que roda em APARELHO FÍSICO
+      # real no Firebase Test Lab (tools/testlab.sh) — cobertura fora
+      # do emulador, ordem do Willian de 2026-12-10.
+      - name: Build APK de testes (Test Lab)
+        run: ./gradlew :app:assembleDebugAndroidTest --no-daemon
+
+      - name: Upload APK de testes
+        uses: actions/upload-artifact@v4
+        with:
+          name: x-pro-player-kotlin-testes
+          path: app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+
+  # PORTÃO PRINCIPAL: APK instalado em emulador acelerado (KVM do runner)
+  # desenhando TODAS as telas principais (ScreensDrawAvdTest) + uso
+  # prolongado fiel (SoakAvdTest: navegação repetida, rolagem de grades,
+  # abrir/fechar o player com stream sintético local, PSS real do processo;
+  # números SOAK-AVD no log). O job do APK depende deste.
+  portao-avd:
+    needs: qualidade
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Habilitar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # Lista REAL do Willian como segredos do repositório (este
+      # workflow só roda em push na main/workflow_dispatch — nunca em PR,
+      # então segredo não chega em fork). Os valores vão como argumentos
+      # de instrumentação pro RealListAvdTest e o GitHub mascara os
+      # valores nos logs; o teste nunca imprime host/usuário/senha nem
+      # títulos — só contagens e tempos.
+      - name: Portão AVD — telas + uso prolongado + catálogo grande + lista real
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          XTREAM_TEST_HOST: ${{ secrets.XTREAM_TEST_HOST }}
+          XTREAM_TEST_USER: ${{ secrets.XTREAM_TEST_USER }}
+          XTREAM_TEST_PASS: ${{ secrets.XTREAM_TEST_PASS }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          disable-animations: true
+          script: |
+            ./gradlew :app:connectedDebugAndroidTest --no-daemon -Pandroid.testInstrumentationRunnerArguments.package=com.streamplayer.app.drawgate -Pandroid.testInstrumentationRunnerArguments.notClass=com.streamplayer.app.drawgate.RealPlaybackPrintsAvdTest "-Pandroid.testInstrumentationRunnerArguments.xtreamHost=$XTREAM_TEST_HOST" "-Pandroid.testInstrumentationRunnerArguments.xtreamUser=$XTREAM_TEST_USER" "-Pandroid.testInstrumentationRunnerArguments.xtreamPass=$XTREAM_TEST_PASS"; status=$?; mkdir -p prints-v27; adb pull /sdcard/Android/data/com.streamplayer.app/files/prints/. prints-v27/ || true; ls -la prints-v27/ || true; exit $status
+
+      # Prints RODANDO da lista real (exigência do Willian v2.6):
+      # canal ao vivo, filme e série tocando no emulador.
+      - name: Prints da lista real tocando
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prints-lista-real-v27
+          path: prints-v27/
+
+      - name: Relatórios do soak (só em falha)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-portao-avd
+          path: app/build/reports/androidTests
+
+  # PRINTS RODANDO DA LISTA REAL (exigência do Willian v2.6): canal,
+  # filme e série tocando no emulador com print do frame. Job próprio:
+  # o servidor da lista responde HTTP 404 pros streams a partir do IP
+  # de datacenter do GitHub (no aparelho toca) — a falha aqui é do
+  # ambiente, não do app, e não pode travar o APK; mas sem print
+  # rodando a entrega pro Willian não fecha.
+  prints-lista-real:
+    needs: qualidade
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Habilitar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Prints da lista real tocando no emulador
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          XTREAM_TEST_HOST: ${{ secrets.XTREAM_TEST_HOST }}
+          XTREAM_TEST_USER: ${{ secrets.XTREAM_TEST_USER }}
+          XTREAM_TEST_PASS: ${{ secrets.XTREAM_TEST_PASS }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          disable-animations: true
+          script: |
+            ./gradlew :app:connectedDebugAndroidTest --no-daemon -Pandroid.testInstrumentationRunnerArguments.class=com.streamplayer.app.drawgate.RealPlaybackPrintsAvdTest "-Pandroid.testInstrumentationRunnerArguments.xtreamHost=$XTREAM_TEST_HOST" "-Pandroid.testInstrumentationRunnerArguments.xtreamUser=$XTREAM_TEST_USER" "-Pandroid.testInstrumentationRunnerArguments.xtreamPass=$XTREAM_TEST_PASS"; status=$?; mkdir -p prints-v27; adb pull /sdcard/Android/data/com.streamplayer.app/files/prints/. prints-v27/ || true; ls -la prints-v27/ || true; exit $status
+
+      - name: Upload prints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prints-lista-real-v27
+          path: prints-v27/
+
+  # PROVA DE FOCO DE TV (Willian, 2026-12-14): ele não tem TV Android,
+  # então o emulador vira a televisão — 1920x1080, navegação só com
+  # D-pad/Enter (TvFocusAvdTest), prints do foco andando com zoom+borda
+  # entregues como artefato pra ele ver sem precisar de TV.
+  foco-tv:
+    needs: qualidade
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Habilitar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Foco de TV 1920x1080 — D-pad, Enter e prints
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -skin 1920x1080 -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
+          disable-animations: true
+          script: |
+            ./gradlew :app:connectedDebugAndroidTest --no-daemon -Pandroid.testInstrumentationRunnerArguments.class=com.streamplayer.app.drawgate.TvFocusAvdTest; status=$?; mkdir -p prints-foco-tv; adb pull /sdcard/Android/data/com.streamplayer.app/files/prints/. prints-foco-tv/ || true; ls -la prints-foco-tv/ || true; exit $status
+
+      - name: Prints do foco de TV
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prints-foco-tv
+          path: prints-foco-tv/

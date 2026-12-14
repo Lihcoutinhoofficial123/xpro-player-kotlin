@@ -1,0 +1,256 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:AudioDelayProcessor.kt$AudioDelayProcessor$inputAudioFormat.encoding == C.ENCODING_PCM_16BIT || inputAudioFormat.encoding == C.ENCODING_PCM_8BIT || inputAudioFormat.encoding == C.ENCODING_PCM_FLOAT || inputAudioFormat.encoding == C.ENCODING_PCM_24BIT || inputAudioFormat.encoding == C.ENCODING_PCM_32BIT</ID>
+    <ID>ComplexCondition:HomeScreen.kt$showSports &amp;&amp; sportsState.dayOffset == 0 &amp;&amp; sportsState.matches.isEmpty() &amp;&amp; !sportsState.loading</ID>
+    <ID>ComplexCondition:LibraryScreens.kt$active &amp;&amp; teams.isEmpty() &amp;&amp; liveResults.isEmpty() &amp;&amp; movieResults.isEmpty() &amp;&amp; seriesResults.isEmpty()</ID>
+    <ID>ComplexCondition:MainActivity.kt$MainActivity$np != null &amp;&amp; np.kind == "live" &amp;&amp; (here is Screen.Search || here is Screen.Favorites)</ID>
+    <ID>ComplexCondition:XmltvParser.kt$XmltvParser$nameStart &gt;= 0 &amp;&amp; (tag[nameStart].isLetterOrDigit() || tag[nameStart] == '-' || tag[nameStart] == '_' || tag[nameStart] == ':')</ID>
+    <ID>ComplexCondition:XtreamUrls.kt$XtreamUrls$ch in 'A'..'Z' || ch in 'a'..'z' || ch in '0'..'9' || ch == '-' || ch == '_' || ch == '.' || ch == '~'</ID>
+    <ID>CyclomaticComplexMethod:CatalogRepository.kt$CatalogRepository$suspend fun authenticate( hostInput: String, user: String, pass: String, ): Result&lt;Session&gt;</ID>
+    <ID>CyclomaticComplexMethod:Downloads.kt$DownloadWorker$private suspend fun download( db: AppDb, key: String, url: String, target: File, partial: File, )</ID>
+    <ID>CyclomaticComplexMethod:GuideRadioScreens.kt$@Composable fun RadioScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, playerVm: PlayerViewModel, )</ID>
+    <ID>CyclomaticComplexMethod:HomeScreen.kt$@Composable fun HomeScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, playerVm: PlayerViewModel, sportsVm: SportsViewModel, )</ID>
+    <ID>CyclomaticComplexMethod:HomeScreen.kt$@Composable private fun HeroBanner( heroes: List&lt;HomeHeroItem&gt;, wide: Boolean, onOpen: (HomeHeroItem) -&gt; Unit, onMyList: (HomeHeroItem) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:LibraryScreens.kt$@Composable fun FavoritesScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, playerVm: PlayerViewModel, )</ID>
+    <ID>CyclomaticComplexMethod:LibraryScreens.kt$@Composable fun SearchScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, playerVm: PlayerViewModel, )</ID>
+    <ID>CyclomaticComplexMethod:LibraryScreens.kt$@Composable private fun DownloadRow( download: DownloadEntity, onPlay: () -&gt; Unit, onCancel: () -&gt; Unit, onRetry: () -&gt; Unit, onDelete: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:LibraryScreens.kt$@Composable private fun RecordingRow( recording: RecordingEntity, tick: Int, playerVm: PlayerViewModel, onDelete: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:ListLinkParser.kt$ListLinkParser$fun parse(raw: String?): ListCredentials?</ID>
+    <ID>CyclomaticComplexMethod:LiveScreen.kt$@Composable fun LiveScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, playerVm: PlayerViewModel, )</ID>
+    <ID>CyclomaticComplexMethod:LoginScreens.kt$@Composable fun LoginScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, )</ID>
+    <ID>CyclomaticComplexMethod:M3uParser.kt$M3uParser$fun parsePlaylist(content: String): M3uPlaylist</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt$MainActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
+    <ID>CyclomaticComplexMethod:MovieScreens.kt$@Composable fun MovieDetailScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, playerVm: PlayerViewModel, screen: Screen.MovieDetail, )</ID>
+    <ID>CyclomaticComplexMethod:PlayerActivity.kt$@Composable private fun PlayerScreen( controller: PlayerController, onPip: () -&gt; Unit, onExit: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:PlayerActivity.kt$@Composable private fun androidx.compose.foundation.layout.BoxScope.PlayerBottomBar( controller: PlayerController, state: PlayerState, colors: SkinColors, np: com.streamplayer.app.ui.NowPlaying?, isLive: Boolean, positionMs: Long, durationMs: Long, dragging: Boolean, dragValue: Float, onPlayPause: () -&gt; Unit, onSeekChange: (Float) -&gt; Unit, onSeekFinished: () -&gt; Unit, onExit: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:RecordingEngine.kt$HlsPlaylistParser$fun parse(text: String): ParsedPlaylist</ID>
+    <ID>CyclomaticComplexMethod:RecordingEngine.kt$RecordingEngine$@Suppress("ReturnCount") // idem: cada saída é um estado do stream private suspend fun recordTs( sourceUrl: String, out: FileOutputStream, state: State, onProgress: suspend (Long) -&gt; Unit, ): Result</ID>
+    <ID>CyclomaticComplexMethod:RecordingEngine.kt$RecordingEngine$private fun downloadSegmentTo( segment: HlsSegment, baseUrl: String, keyCache: MutableMap&lt;String, ByteArray&gt;, out: FileOutputStream, ): Long</ID>
+    <ID>CyclomaticComplexMethod:RecordingWorker.kt$RecordingWorker$private suspend fun recordNow( db: AppDb, scheduled: RecordingEntity, )</ID>
+    <ID>CyclomaticComplexMethod:SeriesScreens.kt$@Composable fun SeriesDetailScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, playerVm: PlayerViewModel, screen: Screen.SeriesDetail, )</ID>
+    <ID>CyclomaticComplexMethod:SettingsScreens.kt$@Composable private fun AreaGerenciar( xpro: XProApp, appVm: AppViewModel, catalogVm: CatalogViewModel, )</ID>
+    <ID>CyclomaticComplexMethod:SettingsScreens.kt$@Composable private fun AreaParental(xpro: XProApp)</ID>
+    <ID>CyclomaticComplexMethod:SettingsScreens.kt$@Composable private fun SettingsAreaContent( area: String?, xpro: XProApp, appVm: AppViewModel, catalogVm: CatalogViewModel, onOpenArea: (String) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:SettingsStore.kt$SettingsStore$suspend fun applySnapshot( snapshot: SettingsSnapshot, includeParental: Boolean = true, )</ID>
+    <ID>CyclomaticComplexMethod:SportsMatcher.kt$SportsMatcher$fun matchChannels( match: SportsMatch, slots: List&lt;EpgSlot&gt;, ): List&lt;ChannelMatch&gt;</ID>
+    <ID>CyclomaticComplexMethod:SportsScreen.kt$@Composable fun SportsScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, playerVm: PlayerViewModel, sportsVm: SportsViewModel, )</ID>
+    <ID>CyclomaticComplexMethod:StalkerClient.kt$StalkerClient$private fun itemOf( obj: JsonObject, portalUrl: String, ): StalkerItem</ID>
+    <ID>CyclomaticComplexMethod:StalkerClient.kt$StalkerClient$suspend fun seriesEpisodes( portalUrl: String, mac: String, seriesId: String, ): Map&lt;Int, List&lt;StalkerEpisode&gt;&gt;</ID>
+    <ID>CyclomaticComplexMethod:UiCommon.kt$TmdbUi$suspend fun details( title: String, isSeries: Boolean, ): Details?</ID>
+    <ID>CyclomaticComplexMethod:UiCommon.kt$TmdbUi$suspend fun top10(): List&lt;TopItem&gt;</ID>
+    <ID>CyclomaticComplexMethod:XmltvParser.kt$XmltvParser$fun decode(raw: String): String</ID>
+    <ID>CyclomaticComplexMethod:XmltvParser.kt$XmltvParser$fun parse(xml: String): XmltvGuide</ID>
+    <ID>CyclomaticComplexMethod:XmltvParser.kt$XmltvParser$private fun parseAttrs(tag: String): Map&lt;String, String&gt;</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:GuideRadioScreens.kt$val (base, user, pass, streamId) = match.destructured</ID>
+    <ID>FunctionNaming:SettingsScreens.kt$private fun AreaInterface(xpro: XProApp)</ID>
+    <ID>FunctionOnlyReturningConstant:SurfaceOwner.kt$SurfaceBindPolicy$fun shouldDetachOnHostPause(): Boolean</ID>
+    <ID>LargeClass:CatalogRepository.kt$CatalogRepository</ID>
+    <ID>LargeClass:CatalogViewModel.kt$CatalogViewModel : AndroidViewModel</ID>
+    <ID>LongMethod:HomeScreen.kt$@Composable fun HomeScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, playerVm: PlayerViewModel, sportsVm: SportsViewModel, )</ID>
+    <ID>LongMethod:MovieScreens.kt$@Composable fun MovieDetailScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, playerVm: PlayerViewModel, screen: Screen.MovieDetail, )</ID>
+    <ID>LongMethod:SeriesScreens.kt$@Composable fun SeriesDetailScreen( appVm: AppViewModel, catalogVm: CatalogViewModel, playerVm: PlayerViewModel, screen: Screen.SeriesDetail, )</ID>
+    <ID>LongParameterList:CatalogViewModel.kt$CatalogViewModel$( s: Session, catsSection: String, itemsSection: String, state: MutableStateFlow&lt;SectionState&lt;T&gt;&gt;, noinline catIdOf: (T) -&gt; String?, section: String, kind: String, noinline tagItem: (T, Session, Boolean) -&gt; T, noinline displayedIdOf: (T) -&gt; String, noinline originalIdOf: (T) -&gt; String, noinline accountKeyOf: (T) -&gt; String, noinline postProcess: suspend (List&lt;T&gt;) -&gt; List&lt;T&gt; = { it }, )</ID>
+    <ID>LongParameterList:CatalogViewModel.kt$CatalogViewModel$( s: Session, kind: String, itemId: String, seriesId: String?, name: String, image: String?, positionMs: Long, durationMs: Long, )</ID>
+    <ID>LongParameterList:Diagnostics.kt$Diagnostics$( event: String, errorCodeName: String?, causeChain: String?, videoDecoder: String?, audioDecoder: String?, streamFormat: String, positionMs: Long, durationMs: Long, )</ID>
+    <ID>LongParameterList:Diagnostics.kt$Diagnostics$( videoDecoder: String?, audioDecoder: String?, videoWidth: Int, videoHeight: Int, videoBitrateBps: Int, audioBitrateBps: Int, bufferedMs: Long, streamFormat: String, playbackSpeed: Float, )</ID>
+    <ID>LongParameterList:RecordingManager.kt$RecordingManager$( context: Context, accountKey: String, channelId: String, channelName: String, programmeTitle: String?, sourceUrl: String, durationMin: Int, image: String?, )</ID>
+    <ID>LongParameterList:RecordingWorker.kt$RecordingWorker$( db: AppDb, recording: RecordingEntity, partial: File, target: File, startedAtMs: Long, result: RecordingEngine.Result?, lastError: String?, stoppedByUser: Boolean, )</ID>
+    <ID>LoopWithTooManyJumpStatements:Downloads.kt$DownloadWorker$while</ID>
+    <ID>LoopWithTooManyJumpStatements:M3uParser.kt$M3uClassifier$for</ID>
+    <ID>LoopWithTooManyJumpStatements:RecordingEngine.kt$RecordingEngine$for</ID>
+    <ID>LoopWithTooManyJumpStatements:RecordingEngine.kt$RecordingEngine$while</ID>
+    <ID>LoopWithTooManyJumpStatements:RecordingWorker.kt$RecordingWorker$for</ID>
+    <ID>LoopWithTooManyJumpStatements:StalkerClient.kt$StalkerClient$for</ID>
+    <ID>LoopWithTooManyJumpStatements:StalkerClient.kt$StalkerClient$while</ID>
+    <ID>LoopWithTooManyJumpStatements:TmdbApi.kt$TmdbRepository$for</ID>
+    <ID>LoopWithTooManyJumpStatements:UiCommon.kt$TmdbUi$for</ID>
+    <ID>LoopWithTooManyJumpStatements:XmltvParser.kt$XmltvParser$while</ID>
+    <ID>MagicNumber:AppDb.kt$AppDb.Companion.&lt;no name provided&gt;$3</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFF14532D</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFF16A34A</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFF1E3A8A</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFF2563EB</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFF4ADE80</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFF581C87</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFF60A5FA</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFF7A060D</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFF7C2D12</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFF9333EA</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFFC084FC</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFFE50914</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFFEA580C</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFFFB923C</ID>
+    <ID>MagicNumber:CastNames.kt$CastNames$0xFFFF6B73</ID>
+    <ID>MagicNumber:CatalogRepository.kt$CatalogRepository$0xFF</ID>
+    <ID>MagicNumber:CatalogRepository.kt$CatalogRepository$8</ID>
+    <ID>MagicNumber:CatalogRepository.kt$CatalogRepository.Companion$20</ID>
+    <ID>MagicNumber:CatalogRepository.kt$CatalogRepository.Companion$60</ID>
+    <ID>MagicNumber:CatalogViewModel.kt$CatalogViewModel$0.95</ID>
+    <ID>MagicNumber:CatalogViewModel.kt$CatalogViewModel$5_000</ID>
+    <ID>MagicNumber:Components.kt$0xFF111116</ID>
+    <ID>MagicNumber:Components.kt$0xFF1A1C21</ID>
+    <ID>MagicNumber:CoverPrefetch.kt$1280</ID>
+    <ID>MagicNumber:CoverPrefetch.kt$185</ID>
+    <ID>MagicNumber:CoverPrefetch.kt$256</ID>
+    <ID>MagicNumber:CoverPrefetch.kt$3</ID>
+    <ID>MagicNumber:CoverPrefetch.kt$300</ID>
+    <ID>MagicNumber:CoverPrefetch.kt$342</ID>
+    <ID>MagicNumber:CoverPrefetch.kt$448</ID>
+    <ID>MagicNumber:CoverPrefetch.kt$500</ID>
+    <ID>MagicNumber:CoverPrefetch.kt$640</ID>
+    <ID>MagicNumber:CoverPrefetch.kt$780</ID>
+    <ID>MagicNumber:Diagnostics.kt$Diagnostics$10.0</ID>
+    <ID>MagicNumber:Diagnostics.kt$Diagnostics$100_000</ID>
+    <ID>MagicNumber:Diagnostics.kt$Diagnostics$1_000_000</ID>
+    <ID>MagicNumber:Diagnostics.kt$Diagnostics$5</ID>
+    <ID>MagicNumber:Effects.kt$96</ID>
+    <ID>MagicNumber:FirebaseActivation.kt$FirebaseActivation.Companion$15</ID>
+    <ID>MagicNumber:ListLinkParser.kt$ListLinkParser$16</ID>
+    <ID>MagicNumber:ListLinkParser.kt$ListLinkParser$3</ID>
+    <ID>MagicNumber:ListLinkParser.kt$ListLinkParser$4096</ID>
+    <ID>MagicNumber:LoginScreens.kt$0xFFE50914</ID>
+    <ID>MagicNumber:M3uParser.kt$M3uClassifier$3</ID>
+    <ID>MagicNumber:MainActivity.kt$MainActivity$16</ID>
+    <ID>MagicNumber:MainActivity.kt$MainActivity$9</ID>
+    <ID>MagicNumber:ParentalGate.kt$ParentalGate$4</ID>
+    <ID>MagicNumber:ParentalGate.kt$ParentalGate$8</ID>
+    <ID>MagicNumber:PlayerController.kt$PlayerController$15_000</ID>
+    <ID>MagicNumber:PlayerController.kt$PlayerController$20_000</ID>
+    <ID>MagicNumber:SpeedTest.kt$SpeedTest$10</ID>
+    <ID>MagicNumber:SpeedTest.kt$SpeedTest$1024</ID>
+    <ID>MagicNumber:SpeedTest.kt$SpeedTest$1_000_000</ID>
+    <ID>MagicNumber:SpeedTest.kt$SpeedTest$1_000_000.0</ID>
+    <ID>MagicNumber:SpeedTest.kt$SpeedTest$25</ID>
+    <ID>MagicNumber:SpeedTest.kt$SpeedTest$5</ID>
+    <ID>MagicNumber:SpeedTest.kt$SpeedTest$64</ID>
+    <ID>MagicNumber:SpeedTest.kt$SpeedTest$8.0</ID>
+    <ID>MagicNumber:SpeedTest.kt$SpeedTest$8L</ID>
+    <ID>MagicNumber:SpeedTest.kt$SpeedTest.Companion$10</ID>
+    <ID>MagicNumber:SpeedTest.kt$SpeedTest.Companion$30</ID>
+    <ID>MagicNumber:SportsMatcher.kt$SportsMatcher$10</ID>
+    <ID>MagicNumber:SportsMatcher.kt$SportsMatcher$20</ID>
+    <ID>MagicNumber:SportsMatcher.kt$SportsMatcher$3</ID>
+    <ID>MagicNumber:SportsMatcher.kt$SportsMatcher$35</ID>
+    <ID>MagicNumber:SportsMatcher.kt$SportsMatcher$50</ID>
+    <ID>MagicNumber:SportsMatcher.kt$SportsMatcher$80</ID>
+    <ID>MagicNumber:SportsViewModel.kt$SportsViewModel$7</ID>
+    <ID>MagicNumber:StalkerClient.kt$StalkerClient$3</ID>
+    <ID>MagicNumber:StalkerClient.kt$StalkerClient.Companion$15</ID>
+    <ID>MagicNumber:StalkerClient.kt$StalkerClient.Companion$30</ID>
+    <ID>MagicNumber:StreamClassifier.kt$StreamClassifier$5</ID>
+    <ID>MagicNumber:SyncManager.kt$SyncManager$401</ID>
+    <ID>MagicNumber:SyncManager.kt$SyncManager$403</ID>
+    <ID>MagicNumber:SyncManager.kt$SyncManager.Companion$8</ID>
+    <ID>MagicNumber:Theme.kt$0xFF07070B</ID>
+    <ID>MagicNumber:Theme.kt$0xFF0B0B10</ID>
+    <ID>MagicNumber:Theme.kt$0xFF0D0D13</ID>
+    <ID>MagicNumber:Theme.kt$0xFF0E0E15</ID>
+    <ID>MagicNumber:Theme.kt$0xFF12121A</ID>
+    <ID>MagicNumber:Theme.kt$0xFF181822</ID>
+    <ID>MagicNumber:Theme.kt$0xFF1A1A25</ID>
+    <ID>MagicNumber:Theme.kt$0xFF2A2A3B</ID>
+    <ID>MagicNumber:Theme.kt$0xFF2D2D3C</ID>
+    <ID>MagicNumber:Theme.kt$0xFF353548</ID>
+    <ID>MagicNumber:Theme.kt$0xFF3C3C50</ID>
+    <ID>MagicNumber:Theme.kt$0xFF7A7F8C</ID>
+    <ID>MagicNumber:Theme.kt$0xFFA1A1AA</ID>
+    <ID>MagicNumber:Theme.kt$0xFFC7CBD6</ID>
+    <ID>MagicNumber:Theme.kt$0xFFE50914</ID>
+    <ID>MagicNumber:Theme.kt$0xFFF5C518</ID>
+    <ID>MagicNumber:Theme.kt$0xFFFF1E29</ID>
+    <ID>MagicNumber:TmdbApi.kt$TmdbRepository$4</ID>
+    <ID>MagicNumber:XProApp.kt$XProApp$0.25</ID>
+    <ID>MagicNumber:XProApp.kt$XProApp$10</ID>
+    <ID>MagicNumber:XProApp.kt$XProApp$1024</ID>
+    <ID>MagicNumber:XProApp.kt$XProApp$16</ID>
+    <ID>MagicNumber:XProApp.kt$XProApp$20</ID>
+    <ID>MagicNumber:XProApp.kt$XProApp$256L</ID>
+    <ID>MagicNumber:XProApp.kt$XProApp$5</ID>
+    <ID>MagicNumber:XProApp.kt$XProApp$512L</ID>
+    <ID>MagicNumber:XProApp.kt$XProApp$64</ID>
+    <ID>MagicNumber:XProApp.kt$XProApp$8</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$10</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$12</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$14</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$146097L</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$153</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$16</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$3</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$3600L</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$365</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$4</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$400</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$5</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$6</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$60</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$60L</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$719468L</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$8</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$86400L</ID>
+    <ID>MagicNumber:XmltvParser.kt$XmltvParser$9</ID>
+    <ID>MagicNumber:XtreamUrls.kt$XtreamUrls$0xFF</ID>
+    <ID>MagicNumber:XtreamUrls.kt$XtreamUrls$16</ID>
+    <ID>NestedBlockDepth:Downloads.kt$DownloadWorker$private suspend fun download( db: AppDb, key: String, url: String, target: File, partial: File, )</ID>
+    <ID>NestedBlockDepth:RecordingEngine.kt$RecordingEngine$@Suppress("ReturnCount") // idem: cada saída é um estado do stream private suspend fun recordTs( sourceUrl: String, out: FileOutputStream, state: State, onProgress: suspend (Long) -&gt; Unit, ): Result</ID>
+    <ID>NestedBlockDepth:RecordingEngine.kt$RecordingEngine$private fun downloadSegmentTo( segment: HlsSegment, baseUrl: String, keyCache: MutableMap&lt;String, ByteArray&gt;, out: FileOutputStream, ): Long</ID>
+    <ID>NestedBlockDepth:RecordingManager.kt$RecordingManager$internal suspend fun resolveSourceUrls( context: Context, recording: RecordingEntity, ): List&lt;String&gt;</ID>
+    <ID>ReturnCount:AppViewModel.kt$AppViewModel$fun backOneStep(): Boolean</ID>
+    <ID>ReturnCount:AppViewModel.kt$AppViewModel$suspend fun sellerSend( code: String, host: String, user: String, pass: String, ): Boolean</ID>
+    <ID>ReturnCount:CatalogRepository.kt$CatalogRepository$private suspend fun m3uShortEpg( session: Session, streamId: String, limit: Int, ): List&lt;ShortEpgResponse.ShortEpgItem&gt;</ID>
+    <ID>ReturnCount:CatalogRepository.kt$CatalogRepository$private suspend fun sourceSeriesInfo( session: Session, seriesId: String, ): SeriesInfoResponse?</ID>
+    <ID>ReturnCount:CatalogRepository.kt$CatalogRepository$suspend fun authenticate( hostInput: String, user: String, pass: String, ): Result&lt;Session&gt;</ID>
+    <ID>ReturnCount:CatalogRepository.kt$CatalogRepository$suspend fun authenticateM3uUrl(playlistUrl: String): Result&lt;Session&gt;</ID>
+    <ID>ReturnCount:CatalogRepository.kt$CatalogRepository$suspend fun authenticateStalker( portalUrl: String, mac: String, ): Result&lt;Session&gt;</ID>
+    <ID>ReturnCount:CatalogRepository.kt$CatalogRepository$suspend fun fetchSeriesInfo( s: Session, seriesId: String, ): SeriesInfoResponse?</ID>
+    <ID>ReturnCount:CatalogRepository.kt$CatalogRepository$suspend fun fullGuide(s: Session): XmltvGuide?</ID>
+    <ID>ReturnCount:CatalogRepository.kt$CatalogRepository$suspend fun importM3uText(text: String): Result&lt;Session&gt;</ID>
+    <ID>ReturnCount:CatalogRepository.kt$CatalogRepository$suspend fun resolvePlayUrl( session: Session, kind: String, originalId: String, liveExtension: String = "m3u8", containerExtension: String? = null, ): String?</ID>
+    <ID>ReturnCount:CatalogRepository.kt$CatalogRepository$suspend fun shortEpg( s: Session, streamId: String, limit: Int = 6, ): List&lt;ShortEpgResponse.ShortEpgItem&gt;</ID>
+    <ID>ReturnCount:CatalogViewModel.kt$CatalogViewModel$private fun effectiveSecond(primary: Session): Session?</ID>
+    <ID>ReturnCount:CatalogViewModel.kt$CatalogViewModel$suspend fun restoreSecondList(): Session?</ID>
+    <ID>ReturnCount:CoverPrefetch.kt$internal fun tmdbPosterUrl( url: String, widthPx: Int, ): String</ID>
+    <ID>ReturnCount:Downloads.kt$DownloadWorker$override suspend fun doWork(): Result</ID>
+    <ID>ReturnCount:FirebaseActivation.kt$FirebaseActivation$suspend fun fetch(code: String): Payload?</ID>
+    <ID>ReturnCount:ListLinkParser.kt$ListLinkParser$fun isGenericPlaylistUrl(raw: String?): Boolean</ID>
+    <ID>ReturnCount:ListLinkParser.kt$ListLinkParser$fun parse(raw: String?): ListCredentials?</ID>
+    <ID>ReturnCount:ListLinkParser.kt$ListLinkParser$fun resolve( hostInput: String?, user: String?, pass: String?, ): ListCredentials?</ID>
+    <ID>ReturnCount:M3uParser.kt$M3uClassifier$fun classify(entry: M3uEntry): StreamKind</ID>
+    <ID>ReturnCount:M3uParser.kt$M3uParser$private fun attr( head: String, key: String, ): String</ID>
+    <ID>ReturnCount:ParentalGate.kt$ParentalGate$fun verify( pin: String, salt: String, expectedHash: String, ): Boolean</ID>
+    <ID>ReturnCount:SettingsStore.kt$SettingsStore$suspend fun checkParentalPin(pin: String): Boolean</ID>
+    <ID>ReturnCount:SportsApi.kt$TheSportsDbProvider$override suspend fun eventsForDay( date: LocalDate, sport: String, ): List&lt;SportsMatch&gt;</ID>
+    <ID>ReturnCount:SportsApi.kt$TheSportsDbProvider$override suspend fun searchTeams(query: String): List&lt;TeamInfo&gt;</ID>
+    <ID>ReturnCount:SportsApi.kt$TheSportsDbProvider$override suspend fun standings( leagueId: String, season: String, ): List&lt;StandingRow&gt;</ID>
+    <ID>ReturnCount:StalkerClient.kt$StalkerClient$private fun JsonObject.str(key: String): String?</ID>
+    <ID>ReturnCount:StalkerClient.kt$StalkerClient$private fun absoluteLogo( portalUrl: String, logo: String?, ): String?</ID>
+    <ID>ReturnCount:StalkerClient.kt$StalkerClient$private suspend fun call( portalUrl: String, mac: String, query: String, ): String?</ID>
+    <ID>ReturnCount:StalkerClient.kt$StalkerClient$suspend fun profileInfo( portalUrl: String, mac: String, ): StalkerProfile?</ID>
+    <ID>ReturnCount:StalkerClient.kt$StalkerClient$suspend fun resolvePlayUrl( portalUrl: String, mac: String, cmd: String, isVod: Boolean = false, ): String?</ID>
+    <ID>ReturnCount:StalkerClient.kt$StalkerClient.Companion$fun directUrlOf(cmd: String?): String?</ID>
+    <ID>ReturnCount:StreamClassifier.kt$StreamClassifier$fun extFromUrl(url: String?): String</ID>
+    <ID>ReturnCount:StreamClassifier.kt$StreamClassifier$fun isAdultLabel(text: String?): Boolean</ID>
+    <ID>ReturnCount:SyncManager.kt$SyncManager$private suspend fun doSync(code: String): SyncReport</ID>
+    <ID>ReturnCount:TmdbApi.kt$TmdbRepository$suspend fun titleInfo( title: String, year: Int? = null, kind: String = "movie", ): TmdbTitleInfo?</ID>
+    <ID>ReturnCount:UiCommon.kt$TmdbUi$suspend fun details( title: String, isSeries: Boolean, ): Details?</ID>
+    <ID>ReturnCount:UiCommon.kt$TmdbUi$suspend fun top10(): List&lt;TopItem&gt;</ID>
+    <ID>ReturnCount:UiCommon.kt$suspend fun AdultGateState.guard( xpro: XProApp, label: String?, action: () -&gt; Unit, ): Boolean</ID>
+    <ID>ReturnCount:XmltvParser.kt$XmltvParser$fun parseXmltvTime(raw: String): Long</ID>
+    <ID>ReturnCount:XmltvParser.kt$XmltvParser$private fun extractTagText( body: String, tag: String, ): String</ID>
+    <ID>ReturnCount:XtreamUrls.kt$XtreamUrls$fun parseExpDateEpochSeconds(raw: String?): Long?</ID>
+    <ID>ThrowsCount:Downloads.kt$DownloadWorker$private suspend fun download( db: AppDb, key: String, url: String, target: File, partial: File, )</ID>
+    <ID>ThrowsCount:RecordingEngine.kt$RecordingEngine$@Suppress("ReturnCount") // idem: cada saída é um estado do stream private suspend fun recordTs( sourceUrl: String, out: FileOutputStream, state: State, onProgress: suspend (Long) -&gt; Unit, ): Result</ID>
+    <ID>ThrowsCount:RecordingEngine.kt$RecordingEngine$private fun cipherFor( key: HlsKey, baseUrl: String, keyCache: MutableMap&lt;String, ByteArray&gt;, sequence: Long, ): Cipher</ID>
+    <ID>ThrowsCount:RecordingEngine.kt$RecordingEngine$private fun downloadSegmentTo( segment: HlsSegment, baseUrl: String, keyCache: MutableMap&lt;String, ByteArray&gt;, out: FileOutputStream, ): Long</ID>
+    <ID>ThrowsCount:RecordingEngine.kt$RecordingEngine$private fun fetchPlaylist(url: String): Pair&lt;String, String&gt;</ID>
+    <ID>ThrowsCount:RecordingEngine.kt$RecordingEngine$private suspend fun downloadSegmentWithRetries( segment: HlsSegment, baseUrl: String, keyCache: MutableMap&lt;String, ByteArray&gt;, state: State, out: FileOutputStream, ): Long?</ID>
+    <ID>TooManyFunctions:CastController.kt$CastController</ID>
+    <ID>TooManyFunctions:Diagnostics.kt$Diagnostics</ID>
+    <ID>TooManyFunctions:RecordingManager.kt$RecordingManager</ID>
+    <ID>TooManyFunctions:XtreamUrls.kt$XtreamUrls</ID>
+    <ID>UnusedParameter:SettingsScreens.kt$appVm: AppViewModel</ID>
+    <ID>UnusedPrivateProperty:MovieScreens.kt$private const val LANDSCAPE_BREAKPOINT_DP: Int = 700</ID>
+    <ID>UnusedPrivateProperty:MovieScreens.kt$private const val WIDE_BREAKPOINT_DP: Int = 1100</ID>
+  </CurrentIssues>
+</SmellBaseline>

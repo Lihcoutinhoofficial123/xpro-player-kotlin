@@ -1,0 +1,33 @@
+# X Pro Player — regras do detekt (buildUponDefaultConfig = true no build.gradle).
+# Ajustes finos pro código Compose: funções @Composable têm nome de tela (PascalCase)
+# e telas grandes são aceitas; o resto das regras padrão vale como portão no CI.
+build:
+  maxIssues: 0
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+style:
+  MagicNumber:
+    ignoreNumbers: ['-1', '0', '1', '2', '100', '1000']
+    ignoreAnnotated: ['Composable', 'Preview']
+  MaxLineLength:
+    maxLineLength: 160
+complexity:
+  LongMethod:
+    threshold: 220
+  TooManyFunctions:
+    thresholdInClasses: 40
+    thresholdInFiles: 40
+  LongParameterList:
+    functionThreshold: 8
+    constructorThreshold: 10
+    ignoreAnnotated: ['Composable']
+exceptions:
+  TooGenericExceptionCaught:
+    active: false
+  SwallowedException:
+    active: false
+  PrintStackTrace:
+    active: false
