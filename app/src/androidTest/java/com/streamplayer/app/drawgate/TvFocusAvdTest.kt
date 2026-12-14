@@ -63,7 +63,10 @@ class TvFocusAvdTest {
 
     private fun focusedText(): String {
         val node = composeRule.onNode(isFocused()).fetchSemanticsNode()
-        return node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }.orEmpty()
+        return node.config
+            .getOrNull(SemanticsProperties.Text)
+            ?.joinToString("") { it.text }
+            .orEmpty()
     }
 
     private fun press(key: Key) {
