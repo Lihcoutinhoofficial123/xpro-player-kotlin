@@ -55,7 +55,10 @@ fun Modifier.tvFocusHighlight(
     )
     val ringColor = LocalXProPalette.current.primary
     return this
-        .onFocusChanged { focused = it.isFocused }
+        // hasFocus (não isFocused): o nó focável fica ABAIXO deste
+        // modificador na cadeia (focusable/clickable ou o botão do
+        // Material), então quem recebe o foco é o descendente.
+        .onFocusChanged { focused = it.hasFocus }
         .zIndex(if (focused) 1f else 0f)
         .graphicsLayer {
             scaleX = scale
