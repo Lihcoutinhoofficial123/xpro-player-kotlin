@@ -313,4 +313,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: prints-foco-tv
-          path: prints-foco-tv/
+          path: |
+            prints-foco-tv/
+            app/build/outputs/androidTest-results/**/additionalTestOutput/**/foco-tv-*.png
+          if-no-files-found: ignore

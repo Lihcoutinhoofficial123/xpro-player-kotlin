@@ -50,11 +50,16 @@ class TvFocusAvdTest {
         composeRule.waitForIdle()
         val bitmap = composeRule.onRoot().captureToImage().asAndroidBitmap()
         printIndex++
+        val outputDir = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")
         val dir =
-            File(
-                InstrumentationRegistry.getInstrumentation().targetContext.getExternalFilesDir(null),
-                "prints",
-            ).apply { mkdirs() }
+            if (outputDir != null) {
+                File(outputDir)
+            } else {
+                File(
+                    InstrumentationRegistry.getInstrumentation().targetContext.getExternalFilesDir(null),
+                    "prints",
+                )
+            }.apply { mkdirs() }
         val file = File(dir, "foco-tv-%02d-%s.png".format(printIndex, name))
         file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         println("FOCO-TV print ${file.name}: ${bitmap.width}x${bitmap.height}")
@@ -85,15 +90,18 @@ class TvFocusAvdTest {
         composeRule.waitForIdle()
     }
 
-    /** Pixels brancos no perímetro (expandido pelo zoom) do item focado. */
+    /**
+     * Pixels brancos na faixa interna do perímetro do item focado.
+     * O anel é desenhado DENTRO do item (inset de ~1,5dp, largura 3dp),
+     * então a varredura é na faixa interna das bordas — varrer fora do
+     * item mede o fundo escuro e dá zero mesmo com o anel aceso.
+     */
     private fun whiteRingPixels(bitmap: Bitmap): Int {
         val bounds: Rect = composeRule.onNode(isFocused()).fetchSemanticsNode().boundsInRoot
-        val growX = bounds.width * RING_GROW_FRACTION
-        val growY = bounds.height * RING_GROW_FRACTION
-        val left = (bounds.left - growX).toInt().coerceIn(0, bitmap.width - 1)
-        val right = (bounds.right + growX).toInt().coerceIn(0, bitmap.width - 1)
-        val top = (bounds.top - growY).toInt().coerceIn(0, bitmap.height - 1)
-        val bottom = (bounds.bottom + growY).toInt().coerceIn(0, bitmap.height - 1)
+        val left = bounds.left.toInt().coerceIn(0, bitmap.width - 1)
+        val right = bounds.right.toInt().coerceIn(0, bitmap.width - 1)
+        val top = bounds.top.toInt().coerceIn(0, bitmap.height - 1)
+        val bottom = bounds.bottom.toInt().coerceIn(0, bitmap.height - 1)
         var white = 0
 
         fun isWhite(
@@ -106,17 +114,18 @@ class TvFocusAvdTest {
                 android.graphics.Color.blue(pixel) > WHITE_MIN
         }
         for (x in left..right) {
-            for (dy in -RING_TOLERANCE_PX..RING_TOLERANCE_PX) {
+            for (dy in 0..RING_BAND_PX) {
                 if (top + dy in 0 until bitmap.height && isWhite(x, top + dy)) white++
-                if (bottom + dy in 0 until bitmap.height && isWhite(x, bottom + dy)) white++
+                if (bottom - dy in 0 until bitmap.height && isWhite(x, bottom - dy)) white++
             }
         }
         for (y in top..bottom) {
-            for (dx in -RING_TOLERANCE_PX..RING_TOLERANCE_PX) {
+            for (dx in 0..RING_BAND_PX) {
                 if (left + dx in 0 until bitmap.width && isWhite(left + dx, y)) white++
-                if (right + dx in 0 until bitmap.width && isWhite(right + dx, y)) white++
+                if (right - dx in 0 until bitmap.width && isWhite(right - dx, y)) white++
             }
         }
+        println("FOCO-TV anel branco medido: $white px (bounds $left,$top-$right,$bottom)")
         return white
     }
 
@@ -181,7 +190,6 @@ class TvFocusAvdTest {
     private companion object {
         const val WHITE_MIN = 240
         const val MIN_RING_PIXELS = 80
-        const val RING_TOLERANCE_PX = 6
-        const val RING_GROW_FRACTION = 0.03f
+        const val RING_BAND_PX = 18
     }
 }
