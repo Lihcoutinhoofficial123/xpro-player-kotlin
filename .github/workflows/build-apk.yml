@@ -306,7 +306,7 @@ jobs:
           emulator-options: -skin 1920x1080 -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save
           disable-animations: true
           script: |
-            ./gradlew :app:connectedDebugAndroidTest --no-daemon -Pandroid.testInstrumentationRunnerArguments.class=com.streamplayer.app.drawgate.TvFocusAvdTest; status=$?; mkdir -p prints-foco-tv; adb pull /sdcard/Android/data/com.streamplayer.app/files/prints/. prints-foco-tv/ || true; ls -la prints-foco-tv/ || true; exit $status
+            ./gradlew :app:connectedDebugAndroidTest --no-daemon -Pandroid.testInstrumentationRunnerArguments.class=com.streamplayer.app.drawgate.TvFocusAvdTest; status=$?; mkdir -p prints-foco-tv; adb pull /sdcard/Download/foco-tv/. prints-foco-tv/ || true; ls -la prints-foco-tv/ || true; exit $status
 
       - name: Prints do foco de TV
         if: always()

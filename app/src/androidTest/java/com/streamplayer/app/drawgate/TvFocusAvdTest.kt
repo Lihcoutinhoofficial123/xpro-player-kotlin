@@ -27,7 +27,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
 
 /**
  * PROVA DE FOCO DE TV (pedido do Willian, 2026-12-14): ele não tem TV
@@ -50,19 +49,28 @@ class TvFocusAvdTest {
         composeRule.waitForIdle()
         val bitmap = composeRule.onRoot().captureToImage().asAndroidBitmap()
         printIndex++
-        val outputDir = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")
-        val dir =
-            if (outputDir != null) {
-                File(outputDir)
-            } else {
-                File(
-                    InstrumentationRegistry.getInstrumentation().targetContext.getExternalFilesDir(null),
-                    "prints",
-                )
-            }.apply { mkdirs() }
-        val file = File(dir, "foco-tv-%02d-%s.png".format(printIndex, name))
-        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        println("FOCO-TV print ${file.name}: ${bitmap.width}x${bitmap.height}")
+        val fileName = "foco-tv-%02d-%s.png".format(printIndex, name)
+        // Download/foco-tv via MediaStore: sobrevive ao uninstall que o
+        // connected test faz no fim (files/ do app some junto), e o
+        // workflow puxa de /sdcard/Download/foco-tv/.
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val values =
+            android.content.ContentValues().apply {
+                put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, fileName)
+                put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "image/png")
+                put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "Download/foco-tv")
+            }
+        val uri =
+            context.contentResolver.insert(
+                android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                values,
+            )
+        if (uri != null) {
+            context.contentResolver.openOutputStream(uri)?.use { out ->
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+            }
+        }
+        println("FOCO-TV print $fileName: ${bitmap.width}x${bitmap.height}")
         return bitmap
     }
 

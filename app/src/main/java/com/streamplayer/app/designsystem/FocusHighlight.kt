@@ -14,6 +14,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -114,7 +119,21 @@ fun Modifier.tvFocusClickable(
         // focava o menu). Botão pronto do Material já é focável por
         // dentro e usa só o tvFocusHighlight.
         .focusable(enabled = enabled)
-        .clickable(enabled = enabled, onClick = onClick)
+        // OK/Enter do controle: o foco para neste nó, então o Enter é
+        // tratado aqui (o clickable abaixo é pro toque/clique).
+        .onKeyEvent { event ->
+            val isConfirm =
+                event.key == Key.DirectionCenter ||
+                    event.key == Key.Enter ||
+                    event.key == Key.NumPadEnter ||
+                    event.key == Key.Spacebar
+            if (enabled && isConfirm && event.type == KeyEventType.KeyUp) {
+                onClick()
+                true
+            } else {
+                false
+            }
+        }.clickable(enabled = enabled, onClick = onClick)
 
 /** Raio do canto do anel, seguindo a forma do próprio item. */
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.focusCornerRadius(
