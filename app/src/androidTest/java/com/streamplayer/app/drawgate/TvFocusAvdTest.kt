@@ -177,7 +177,6 @@ class TvFocusAvdTest {
         savePrint("filmes-focado")
         press(Key.DirectionCenter)
         assertEquals(Screen.Movies, harness.appVm.current)
-
     }
 
     @Test
