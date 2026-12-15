@@ -192,7 +192,7 @@ class TvFocusAvdTest {
         focusOn("🎬 Filmes")
         press(Key.DirectionDown)
         println("FOCO-TV foco em Filmes após ↓: '${focusedText()}'")
-        bitmap = savePrint("filmes-abaixo")
+        val bitmap = savePrint("filmes-abaixo")
         assertTrue("sem anel branco em Filmes", whiteRingPixels(bitmap) > MIN_RING_PIXELS)
         press(Key.DirectionRight)
         println("FOCO-TV foco em Filmes após →: '${focusedText()}'")
