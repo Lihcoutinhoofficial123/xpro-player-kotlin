@@ -190,8 +190,11 @@ class TvFocusAvdTest {
         harness.seedFlows()
         composeRule.waitForIdle()
         focusOn("🎬 Filmes")
+        // ↓ cai na busca; ↓ de novo desce pras categorias/capas.
         press(Key.DirectionDown)
         println("FOCO-TV foco em Filmes após ↓: '${focusedText()}'")
+        press(Key.DirectionDown)
+        println("FOCO-TV foco em Filmes após ↓↓: '${focusedText()}'")
         val bitmap = savePrint("filmes-abaixo")
         assertTrue("sem anel branco em Filmes", whiteRingPixels(bitmap) > MIN_RING_PIXELS)
         press(Key.DirectionRight)
