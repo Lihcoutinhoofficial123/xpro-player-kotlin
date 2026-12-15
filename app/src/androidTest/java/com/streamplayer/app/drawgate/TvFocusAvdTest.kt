@@ -178,7 +178,12 @@ class TvFocusAvdTest {
         press(Key.DirectionCenter)
         assertEquals(Screen.Movies, harness.appVm.current)
 
-        // Na tela de Filmes o D-pad continua andando (categorias/capas).
+    }
+
+    @Test
+    fun dpadAndaNasCapasDeFilmesComAnel() {
+        composeRule.activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+        val harness = DrawGateHarness()
         composeRule.setContent {
             XProTheme { MoviesScreen(harness.appVm, harness.catalogVm) }
         }
