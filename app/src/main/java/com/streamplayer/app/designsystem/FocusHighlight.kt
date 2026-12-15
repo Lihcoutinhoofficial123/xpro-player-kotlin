@@ -3,6 +3,7 @@ package com.streamplayer.app.designsystem
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -105,6 +106,11 @@ fun Modifier.tvFocusClickable(
 ): Modifier =
     this
         .tvFocusHighlight(shape = shape, focusedScale = focusedScale)
+        // Sem focusable() explícito o D-pad da TV não para no item
+        // clicável customizado (provado no emulador: requestFocus não
+        // focava o menu). Botão pronto do Material já é focável por
+        // dentro e usa só o tvFocusHighlight.
+        .focusable(enabled = enabled)
         .clickable(enabled = enabled, onClick = onClick)
 
 /** Raio do canto do anel, seguindo a forma do próprio item. */
