@@ -35,6 +35,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -43,6 +49,7 @@ import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -534,6 +541,7 @@ fun SearchFieldV41(
     modifier: Modifier = Modifier,
 ) {
     val palette = LocalXProPalette.current
+    val focusManager = LocalFocusManager.current
     Box(
         modifier
             .background(palette.bar)
@@ -551,7 +559,20 @@ fun SearchFieldV41(
                     .clip(RoundedCornerShape(8.dp))
                     .background(palette.fieldBg)
                     .border(1.dp, palette.fieldBorder, RoundedCornerShape(8.dp))
-                    .tvFocusHighlight(focusedScale = 1.02f)
+                    // TV: ↓/↑ na busca sai do campo pro conteúdo/menu
+                    // (o campo de texto consome o D-pad pro cursor e
+                    // prendia o controle na busca — provado no emulador).
+                    .onPreviewKeyEvent { event ->
+                        if (event.type != KeyEventType.KeyDown) {
+                            false
+                        } else {
+                            when (event.key) {
+                                Key.DirectionDown -> focusManager.moveFocus(FocusDirection.Down)
+                                Key.DirectionUp -> focusManager.moveFocus(FocusDirection.Up)
+                                else -> false
+                            }
+                        }
+                    }.tvFocusHighlight(focusedScale = 1.02f)
                     .padding(horizontal = 10.dp, vertical = 9.dp),
             decorationBox = { inner ->
                 if (value.isEmpty()) {
