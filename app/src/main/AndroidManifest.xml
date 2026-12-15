@@ -25,7 +25,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:banner="@drawable/banner"
-        android:label="X Pro"
+        android:label="X Pro Player"
         android:supportsRtl="true"
         android:theme="@style/Theme.XPro"
         android:usesCleartextTraffic="true"
