@@ -35,8 +35,8 @@ android {
         // java.time em API 24/25 via core library desugaring.
         minSdk = 24
         targetSdk = 36
-        versionCode = 13
-        versionName = "1.1.11-kotlin"
+        versionCode = 14
+        versionName = "1.1.12-kotlin"
         // Chave TMDB fora do código (repo público): vem do segredo
         // TMDB_API_KEY do CI ou da variável de ambiente local. Sem ela,
         // os fundos/notas do TMDB só ficam vazios — o app não quebra.

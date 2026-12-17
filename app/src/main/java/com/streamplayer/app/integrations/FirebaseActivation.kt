@@ -42,7 +42,11 @@ class FirebaseActivation(
         val body =
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 client.newCall(req).execute().use { resp ->
-                    if (!resp.isSuccessful) null else resp.body?.string()
+                    // Falha de rede/HTTP NÃO é "ainda não chegou": lança pra
+                    // tela avisar. TV Box com relógio errado/DNS quebrado
+                    // ficava girando em silêncio pra sempre (caso 2026-12-15).
+                    if (!resp.isSuccessful) throw java.io.IOException("HTTP ${resp.code}")
+                    resp.body?.string()
                 }
             } ?: return null
         if (body.isBlank() || body == "null") return null
@@ -88,15 +92,25 @@ class FirebaseActivation(
 
     /**
      * Polling do cliente: chama [onReceived] UMA vez quando a lista chegar
-     * (já com o nó apagado). Respeita o timeout de 10 min do protocolo.
+     * (já com o nó apagado). NÃO expira sozinho: em TV Box o vendedor pode
+     * demorar mais que 10 min e a tela ficava girando morta (caso real
+     * 2026-12-15). Quem encerra é sair da tela/cancelar (cancela a coroutine).
      */
     suspend fun pollUntilReceived(
         code: String,
+        onPollError: (consecutiveFailures: Int) -> Unit = {},
         onReceived: suspend (Payload) -> Unit,
     ): Boolean {
-        val deadline = System.currentTimeMillis() + ActivationCode.POLL_TIMEOUT_MS
-        while (System.currentTimeMillis() < deadline) {
-            val payload = runCatching { fetch(code) }.getOrNull()
+        var failures = 0
+        while (true) {
+            val payload =
+                runCatching { fetch(code) }
+                    .onSuccess { failures = 0 }
+                    .onFailure {
+                        if (it is kotlinx.coroutines.CancellationException) throw it
+                        failures++
+                        onPollError(failures)
+                    }.getOrNull()
             if (payload != null) {
                 delete(code)
                 onReceived(payload)
@@ -104,7 +118,6 @@ class FirebaseActivation(
             }
             delay(ActivationCode.POLL_INTERVAL_MS)
         }
-        return false
     }
 
     companion object {

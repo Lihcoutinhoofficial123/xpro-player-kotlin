@@ -501,6 +501,7 @@ class AppViewModel(
     /** Polling do protocolo: ao receber a lista, salva a conta e entra AUTOMATICAMENTE. */
     fun startQrPolling(
         code: String,
+        onStatus: (String) -> Unit = {},
         onActivated: () -> Unit,
     ) {
         // Gerar novo código mata o polling (e o nó) do código anterior:
@@ -514,7 +515,18 @@ class AppViewModel(
         qrJob =
             viewModelScope.launch {
                 val received =
-                    firebase.pollUntilReceived(code) { payload ->
+                    firebase.pollUntilReceived(
+                        code,
+                        onPollError = { failures ->
+                            if (failures >= 3) {
+                                onStatus(
+                                    "Sem conexão com o servidor de ativação. Confira a internet " +
+                                        "e deixe data e hora no automático nas configurações da TV Box.",
+                                )
+                            }
+                        },
+                    ) { payload ->
+                        onStatus("Lista recebida! Entrando...")
                         val result = catalog.authenticate(payload.h, payload.u, payload.p)
                         result
                             .onSuccess { session ->

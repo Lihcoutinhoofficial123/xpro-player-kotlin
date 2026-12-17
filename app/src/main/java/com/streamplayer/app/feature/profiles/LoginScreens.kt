@@ -875,7 +875,7 @@ fun QrActivationScreen(appVm: AppViewModel) {
         code = appVm.newActivationCode()
         status = "Mande a foto deste código para o vendedor. Aguardando ele enviar sua lista..."
         polling = true
-        appVm.startQrPolling(code) {
+        appVm.startQrPolling(code, onStatus = { status = it }) {
             status = "Lista recebida! Entrando..."
             polling = false
             appVm.resetTo(Screen.Home)
